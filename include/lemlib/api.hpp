@@ -11,4 +11,5 @@
 #include "lemlib/path.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "lemlib/chassis/odom.hpp"
+#include "lemlib/chassis/kalman.hpp"
 #include "lemlib/chassis/chassis.hpp"

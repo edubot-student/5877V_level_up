@@ -7,6 +7,7 @@
 #include "iq2_cpp.h"
 #include "lemlib/util.hpp"
 #include "lemlib/chassis/odom.hpp"
+#include "lemlib/chassis/kalman.hpp"
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
 
@@ -41,6 +42,7 @@ lemlib::Pose lemlib::getPose(bool radians) {
 void lemlib::setPose(lemlib::Pose pose, bool radians) {
     if (radians) odomPose = pose;
     else odomPose = lemlib::Pose(pose.x, pose.y, degToRad(pose.theta));
+    kalman::reset();
 }
 
 lemlib::Pose lemlib::getSpeed(bool radians) {
@@ -180,6 +182,9 @@ void lemlib::update() {
     odomLocalSpeed.x = ema(localX / 0.01f, odomLocalSpeed.x, 0.95f);
     odomLocalSpeed.y = ema(localY / 0.01f, odomLocalSpeed.y, 0.95f);
     odomLocalSpeed.theta = ema(deltaHeading / 0.01f, odomLocalSpeed.theta, 0.95f);
+
+    // correct the pose with the distance sensors, if there are any
+    kalman::step(odomPose, hypotf(localX, localY), radToDeg(deltaHeading));
 }
 
 static int trackingLoop() {

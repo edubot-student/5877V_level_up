@@ -53,6 +53,17 @@ lemlib::ControllerSettings angularController(2, // kP
                                              500, // large error range timeout, in milliseconds
                                              0); // maximum acceleration (slew)
 
+// distance sensors on the left and right sides of the robot, used to correct odometry off the field walls
+// change the ports and measure the offsets of each sensor's face from the center of the robot (inches)
+vex::distance leftDistance(PORT2);
+vex::distance rightDistance(PORT5);
+lemlib::DistanceSensor leftWallSensor(&leftDistance, -4, 0, -90); // 4" left of center, facing left
+lemlib::DistanceSensor rightWallSensor(&rightDistance, 4, 0, 90); // 4" right of center, facing right
+
+// field walls, in the same coordinates as the robot's pose
+// here (0, 0) is the center of a 6ft x 8ft field with the long walls along the y axis
+lemlib::Field field(-36, 36, -48, 48);
+
 lemlib::Chassis chassis(driveBase, lateralController, angularController, sensors);
 
 void autonomous() {
@@ -68,6 +79,7 @@ void autonomous() {
 }
 
 int main() {
+    chassis.setDistanceSensors(&leftWallSensor, &rightWallSensor, field);
     chassis.calibrate(); // calibrates the inertial sensor, keep the robot still
 
     // run the autonomous routine when the brain's check button is pressed

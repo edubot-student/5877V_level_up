@@ -82,6 +82,11 @@ void lemlib::Chassis::calibrate(bool calibrateImu) {
     init();
 }
 
+void lemlib::Chassis::setDistanceSensors(DistanceSensor* left, DistanceSensor* right, Field field,
+                                         KalmanSettings settings) {
+    lemlib::setDistanceSensors(left, right, field, settings);
+}
+
 void lemlib::Chassis::setPose(float x, float y, float theta, bool radians) {
     lemlib::setPose(lemlib::Pose(x, y, theta), radians);
 }

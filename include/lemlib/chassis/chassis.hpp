@@ -4,6 +4,7 @@
 #include "lemlib/path.hpp"
 #include "lemlib/util.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
+#include "lemlib/chassis/kalman.hpp"
 #include "lemlib/pose.hpp"
 #include "lemlib/pid.hpp"
 #include "lemlib/exitcondition.hpp"
@@ -148,6 +149,11 @@ class Chassis {
                 DriveCurve* steerCurve = &defaultDriveCurve);
         /** calibrate the sensors and start odometry. Blocks while the inertial sensor calibrates */
         void calibrate(bool calibrateIMU = true);
+        /**
+         * Correct odometry with distance sensors that look at the field walls. Either sensor may be nullptr.
+         * See lemlib/chassis/kalman.hpp
+         */
+        void setDistanceSensors(DistanceSensor* left, DistanceSensor* right, Field field, KalmanSettings settings = {});
         void setPose(float x, float y, float theta, bool radians = false);
         void setPose(Pose pose, bool radians = false);
         Pose getPose(bool radians = false, bool standardPos = false);
