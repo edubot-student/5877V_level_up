@@ -101,6 +101,8 @@ void showAllReady() {
     Brain.Screen.print("check: run all tests");
     Brain.Screen.setCursor(4, 1);
     Brain.Screen.print("up/down: one test");
+    Brain.Screen.setCursor(6, 1);
+    Brain.Screen.print("base v" BASE_VERSION);
     sdLine();
 }
 

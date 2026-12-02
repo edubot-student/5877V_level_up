@@ -1,8 +1,7 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
-/*    Author:       seanp15                                                   */
-/*    Created:      11/30/2026, 7:21:59 PM                                    */
+/*    Author:       (your team)                                               */
 /*    Description:  Everything a team edits for its robot is in this file:    */
 /*                    1. MODE            what the program does                */
 /*                    2. AUTONOMOUS      the programming skills routine       */
@@ -22,7 +21,8 @@ using namespace vex;
 
 // true:  run the gain tuning tests (brain up / down picks a test, check runs it)
 // false: run autonomous() below when the brain's check button is pressed
-const bool TUNING_MODE = false;
+// A new robot starts in tuning mode: tune it first (see README.md), then set this to false
+const bool TUNING_MODE = true;
 
 // true: correct the robot's position with the two distance sensors (not used while tuning)
 const bool USE_DISTANCE_SENSORS = false;
@@ -65,23 +65,27 @@ vex::brain Brain;
 vex::controller Controller;
 vex::inertial BrainInertial; // the inertial sensor built into the IQ brain
 
-// drivetrain motors - change the ports and reversal to match the robot
-vex::motor leftMotor(PORT10, true);
-vex::motor rightMotor(PORT12, false);
+// drivetrain motors
+// CHANGE: the ports your drive motors are plugged into, and true / false for whether each is reversed.
+// Pushing the left stick forward should drive the robot forward: if a side spins backward, flip its true / false
+vex::motor leftMotor(PORT1, false);
+vex::motor rightMotor(PORT6, true);
 vex::motor_group leftMotors(leftMotor);
 vex::motor_group rightMotors(rightMotor);
 
 // drivetrain settings (inches)
+// CHANGE: measure your robot. Wrong sizes make every distance and turn wrong, and no tuning fixes that
 lemlib::Drivetrain driveBase(&leftMotors, &rightMotors,
-                              8.5, // track width
-                              lemlib::Wheel::TRAVEL_200, // wheel diameter
-                              240, // wheel rpm (120 rpm motor geared 1:2 for speed)
+                              7.5, // track width: distance between the left and right wheels
+                              lemlib::Wheel::TRAVEL_200, // wheel: TRAVEL_100, _160, _200 or _250 (mm per turn)
+                              120, // wheel rpm: 120 if the motor drives the wheel directly, 240 if geared 1:2 for speed
                               8); // horizontal drift (grip in curves, higher is faster)
 
 // no tracking wheels: odometry uses the drive motors and the brain's inertial sensor
 lemlib::OdomSensors sensors(nullptr, nullptr, nullptr, nullptr, &BrainInertial);
 
-// lateral PID controller. These are the defaults: gains.txt on the SD card overrides them
+// lateral (driving) controller. A starting point: tune it for your robot with TUNING_MODE.
+// gains.txt on the SD card overrides these values
 lemlib::ControllerSettings lateralController(10, // kP
                                              0, // kI
                                              3, // kD
@@ -93,7 +97,8 @@ lemlib::ControllerSettings lateralController(10, // kP
                                              20, // maximum acceleration (slew)
                                              8); // minimum speed outside the small error range
 
-// angular PID controller. These are the defaults: gains.txt on the SD card overrides them
+// angular (turning) controller. A starting point: tune it for your robot with TUNING_MODE.
+// gains.txt on the SD card overrides these values
 lemlib::ControllerSettings angularController(1, // kP
                                              0, // kI
                                              6, // kD
@@ -106,7 +111,8 @@ lemlib::ControllerSettings angularController(1, // kP
                                              8); // minimum speed outside the small error range
 
 // distance sensors on the left and right sides of the robot, used to correct odometry off the field walls
-// change the ports and measure the offsets of each sensor's face from the center of the robot (inches)
+// Only used when USE_DISTANCE_SENSORS is true
+// CHANGE: the ports, and the position of each sensor's face from the center of the robot (inches)
 vex::distance leftDistance(PORT2);
 vex::distance rightDistance(PORT5);
 lemlib::DistanceSensor leftWallSensor(&leftDistance, -4, 0, -90); // 4" left of center, facing left

@@ -31,6 +31,7 @@ static void skillsLoop() {
         Brain.Screen.printAt(2, 40, "Y: %d   ", (int)pose.y);
         Brain.Screen.printAt(2, 60, "H: %d   ", (int)pose.theta);
         Brain.Screen.printAt(2, 80, config.isLoaded() ? "SD gains" : "default gains");
+        Brain.Screen.printAt(2, 100, "base v" BASE_VERSION);
 
         driverControl();
         this_thread::sleep_for(20);

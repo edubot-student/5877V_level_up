@@ -4,6 +4,7 @@
 
 #include "vex.h"
 #include "lemlib/api.hpp"
+#include "coach/version.h"
 
 // ---- provided by main.cpp ----
 extern const bool TUNING_MODE;
