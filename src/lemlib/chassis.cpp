@@ -37,9 +37,9 @@ lemlib::Chassis::Chassis(Drivetrain drivetrain, ControllerSettings linearSetting
       angularSmallExit(angularSettings.smallError, angularSettings.smallErrorTimeout) {}
 
 void lemlib::moveMotors(vex::motor_group* motors, float power) {
+    power = clamp(power, -127.0f, 127.0f);
     if (power == 0) motors->stop();
-    else motors->spin(vex::directionType::fwd, clamp(power, -127.0f, 127.0f) * (100.0f / 127.0f),
-                      vex::velocityUnits::pct);
+    else motors->spin(vex::directionType::fwd, power * (100.0f / 127.0f), vex::velocityUnits::pct);
 }
 
 /**
@@ -178,6 +178,10 @@ void lemlib::Chassis::setAngularSettings(ControllerSettings settings) {
 lemlib::ControllerSettings lemlib::Chassis::getLateralSettings() const { return lateralSettings; }
 
 lemlib::ControllerSettings lemlib::Chassis::getAngularSettings() const { return angularSettings; }
+
+void lemlib::Chassis::setHorizontalDrift(float horizontalDrift) { drivetrain.horizontalDrift = horizontalDrift; }
+
+float lemlib::Chassis::getHorizontalDrift() const { return drivetrain.horizontalDrift; }
 
 void lemlib::Chassis::setBrakeMode(vex::brakeType mode) {
     this->brakeMode = mode;

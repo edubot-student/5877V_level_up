@@ -143,6 +143,9 @@ void lemlib::Chassis::moveToPose(float x, float y, float theta, int timeout, Mov
         if (!params.forwards && -lateralOut < fabsf(params.minSpeed) && lateralOut < 0)
             lateralOut = -fabsf(params.minSpeed);
 
+        // overcome friction
+        lateralOut = applyMinOutput(lateralOut, lateralError, lateralSettings.minOutput, lateralSettings.smallError);
+
         // update previous output
         prevAngularOut = angularOut;
         prevLateralOut = lateralOut;

@@ -22,10 +22,10 @@ using namespace vex;
 
 // true:  run the gain tuning tests (brain up / down picks a test, check runs it)
 // false: run autonomous() below when the brain's check button is pressed
-const bool TUNING_MODE = true;
+const bool TUNING_MODE = false;
 
 // true: correct the robot's position with the two distance sensors (not used while tuning)
-const bool USE_DISTANCE_SENSORS = true;
+const bool USE_DISTANCE_SENSORS = false;
 
 // ============================================================================
 // 2. AUTONOMOUS - the programming skills routine
@@ -66,17 +66,17 @@ vex::controller Controller;
 vex::inertial BrainInertial; // the inertial sensor built into the IQ brain
 
 // drivetrain motors - change the ports and reversal to match the robot
-vex::motor leftMotor(PORT1, false);
-vex::motor rightMotor(PORT6, true);
+vex::motor leftMotor(PORT10, true);
+vex::motor rightMotor(PORT12, false);
 vex::motor_group leftMotors(leftMotor);
 vex::motor_group rightMotors(rightMotor);
 
 // drivetrain settings (inches)
 lemlib::Drivetrain driveBase(&leftMotors, &rightMotors,
-                              7.5, // track width
+                              8.5, // track width
                               lemlib::Wheel::TRAVEL_200, // wheel diameter
-                              120, // wheel rpm (120 = direct drive)
-                              2); // horizontal drift
+                              240, // wheel rpm (120 rpm motor geared 1:2 for speed)
+                              8); // horizontal drift (grip in curves, higher is faster)
 
 // no tracking wheels: odometry uses the drive motors and the brain's inertial sensor
 lemlib::OdomSensors sensors(nullptr, nullptr, nullptr, nullptr, &BrainInertial);
@@ -86,22 +86,24 @@ lemlib::ControllerSettings lateralController(10, // kP
                                              0, // kI
                                              3, // kD
                                              3, // anti windup
-                                             1, // small error range, in inches
+                                             0.5, // small error range, in inches
                                              100, // small error range timeout, in milliseconds
                                              3, // large error range, in inches
                                              500, // large error range timeout, in milliseconds
-                                             20); // maximum acceleration (slew)
+                                             20, // maximum acceleration (slew)
+                                             8); // minimum speed outside the small error range
 
 // angular PID controller. These are the defaults: gains.txt on the SD card overrides them
-lemlib::ControllerSettings angularController(2, // kP
+lemlib::ControllerSettings angularController(1, // kP
                                              0, // kI
-                                             10, // kD
+                                             6, // kD
                                              3, // anti windup
-                                             1, // small error range, in degrees
-                                             100, // small error range timeout, in milliseconds
+                                             2, // small error range, in degrees
+                                             200, // small error range timeout, in milliseconds
                                              3, // large error range, in degrees
                                              500, // large error range timeout, in milliseconds
-                                             0); // maximum acceleration (slew)
+                                             0, // maximum acceleration (slew)
+                                             8); // minimum speed outside the small error range
 
 // distance sensors on the left and right sides of the robot, used to correct odometry off the field walls
 // change the ports and measure the offsets of each sensor's face from the center of the robot (inches)

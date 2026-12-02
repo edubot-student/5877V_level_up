@@ -114,6 +114,7 @@ lemlib::ControllerSettings lemlib::ConfigFile::getController(const char* prefix,
         {"_large_error", &s.largeError},
         {"_large_timeout", &s.largeErrorTimeout},
         {"_slew", &s.slew},
+        {"_min_speed", &s.minOutput},
     };
     char name[48];
     for (const Field& field : fields) {

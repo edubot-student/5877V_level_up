@@ -17,7 +17,7 @@ namespace lemlib {
 class ConfigFile {
     public:
         /** biggest file that can be loaded, in bytes */
-        static const size_t MAX_SIZE = 1536;
+        static const size_t MAX_SIZE = 4096;
 
         /**
          * Read a file from the SD card, replacing what was loaded before
@@ -36,7 +36,7 @@ class ConfigFile {
         /**
          * Read controller settings. Values missing from the file keep what is passed in. The names are the
          * prefix followed by _kP, _kI, _kD, _windup, _small_error, _small_timeout, _large_error, _large_timeout
-         * and _slew, e.g. "lateral_kP"
+         * _slew and _min_speed, e.g. "lateral_kP"
          *
          * @param prefix "lateral" or "angular"
          */

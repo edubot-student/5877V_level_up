@@ -29,6 +29,20 @@ float prevHorizontal1 = 0;
 float prevHorizontal2 = 0;
 float prevImu = 0;
 
+// heading interpolation between inertial sensor readings
+bool interpolateHeading = true;
+float encoderHeading = 0; // rotation measured by the drive encoders since the last inertial reading
+int ticksSinceImu = 0;
+// an inertial reading is expected every ~60 ms. Stop trusting the encoders after 100 ms without one
+const int MAX_INTERPOLATION_TICKS = 10;
+// only interpolate when the last inertial reading moved at least this far: 1.2 degrees in 60 ms, or 20 deg/s
+const float FAST_TURN_PER_READING = 1.2f * 3.14159265f / 180;
+bool turningFast = false;
+
+void lemlib::setHeadingInterpolation(bool enable) { interpolateHeading = enable; }
+
+bool lemlib::getHeadingInterpolation() { return interpolateHeading; }
+
 void lemlib::setSensors(lemlib::OdomSensors sensors, lemlib::Drivetrain drivetrain) {
     odomSensors = sensors;
     drive = drivetrain;
@@ -118,7 +132,28 @@ void lemlib::update() {
         heading -= (deltaVertical1 - deltaVertical2) /
                    (odomSensors.vertical1->getOffset() - odomSensors.vertical2->getOffset());
     // else, if the inertial sensor exists, use it
-    else if (odomSensors.imu != nullptr) heading += deltaImu;
+    else if (odomSensors.imu != nullptr) {
+        // The IQ inertial sensor only reports a new heading every ~60 ms. Between readings the heading is
+        // estimated from the drive encoders, and each new reading replaces that estimate
+        // This is only done while turning quickly. At low speed the gap between readings costs little, and
+        // slack in the drivetrain makes the encoders report turning that isn't happening
+        if (deltaImu != 0) {
+            heading += deltaImu - encoderHeading;
+            encoderHeading = 0;
+            ticksSinceImu = 0;
+            turningFast = fabsf(deltaImu) >= FAST_TURN_PER_READING;
+        } else if (interpolateHeading && turningFast && ++ticksSinceImu <= MAX_INTERPOLATION_TICKS) {
+            const float encoderDelta = -(deltaVertical1 - deltaVertical2) /
+                                       (odomSensors.vertical1->getOffset() - odomSensors.vertical2->getOffset());
+            heading += encoderDelta;
+            encoderHeading += encoderDelta;
+        } else if (encoderHeading != 0) {
+            // no new reading for a while: the robot isn't really turning (the wheels slipped), so go back
+            // to the last inertial heading and wait for the next reading
+            heading -= encoderHeading;
+            encoderHeading = 0;
+        }
+    }
     // else, use the the substituted tracking wheels
     else
         heading -= (deltaVertical1 - deltaVertical2) /

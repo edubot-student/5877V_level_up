@@ -29,6 +29,12 @@ float lemlib::angleError(float target, float position, bool radians, AngularDire
     }
 }
 
+float lemlib::applyMinOutput(float output, float error, float minOutput, float deadband) {
+    if (minOutput <= 0 || output == 0 || fabsf(error) <= deadband) return output;
+    if (fabsf(output) < minOutput) return sgn(output) * minOutput;
+    return output;
+}
+
 float lemlib::ema(float current, float previous, float smooth) {
     return (current * smooth) + (previous * (1 - smooth));
 }

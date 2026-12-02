@@ -14,6 +14,7 @@ void driverControl();
 extern vex::brain Brain;
 extern vex::controller Controller;
 extern lemlib::Chassis chassis;
+extern lemlib::Drivetrain driveBase; // default sizes and horizontal drift
 extern lemlib::ControllerSettings lateralController; // default gains, used when the SD card has none
 extern lemlib::ControllerSettings angularController;
 extern lemlib::DistanceSensor leftWallSensor;

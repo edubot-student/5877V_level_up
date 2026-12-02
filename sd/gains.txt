@@ -6,22 +6,32 @@ lateral_kP = 10
 lateral_kI = 0
 lateral_kD = 3
 lateral_windup = 3          # integral only builds within this many inches. 0 = off
-lateral_small_error = 1     # inches
+lateral_small_error = 0.5   # inches
 lateral_small_timeout = 100 # ms
 lateral_large_error = 3     # inches
 lateral_large_timeout = 500 # ms
 lateral_slew = 20           # max change in power every 10 ms. 0 = off
+lateral_min_speed = 8       # least power (0-127) used outside small_error, to beat friction. 0 = off
 
 # ---- angular (turning) controller ----
-angular_kP = 2
+angular_kP = 1
 angular_kI = 0
-angular_kD = 10
+angular_kD = 6
 angular_windup = 3          # degrees
-angular_small_error = 1     # degrees
-angular_small_timeout = 100 # ms
+angular_small_error = 2     # degrees
+angular_small_timeout = 200 # ms
 angular_large_error = 3     # degrees
 angular_large_timeout = 500 # ms
 angular_slew = 0
+angular_min_speed = 8       # least power (0-127) used outside small_error, to beat friction. 0 = off
+
+# ---- odometry ----
+heading_interpolation = 1   # 1 = while turning fast, fill the 60 ms gaps between inertial readings
+                            # using the drive encoders, for smoother turns. 0 = off
+
+# ---- moveToPose ----
+horizontal_drift = 8  # grip in curves: 2 for all omni wheels, 8 or more with traction wheels.
+                      # higher lets moveToPose (the POSE test) drive faster through curves
 
 # ---- tuning routines ----
 turn_angle = 90       # degrees turned by the TURN test

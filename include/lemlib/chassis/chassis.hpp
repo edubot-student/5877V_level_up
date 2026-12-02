@@ -35,9 +35,11 @@ class ControllerSettings {
          * @param smallError / smallErrorTimeout exit when within smallError for smallErrorTimeout ms
          * @param largeError / largeErrorTimeout exit when within largeError for largeErrorTimeout ms
          * @param slew max change in output per 10ms. 0 to disable
+         * @param minOutput smallest output (0-127) used while the error is outside smallError, to overcome
+         *                  friction when the PID asks for less than the robot needs to move. 0 to disable
          */
         ControllerSettings(float kP, float kI, float kD, float windupRange, float smallError, float smallErrorTimeout,
-                           float largeError, float largeErrorTimeout, float slew)
+                           float largeError, float largeErrorTimeout, float slew, float minOutput = 0)
             : kP(kP),
               kI(kI),
               kD(kD),
@@ -46,7 +48,8 @@ class ControllerSettings {
               smallErrorTimeout(smallErrorTimeout),
               largeError(largeError),
               largeErrorTimeout(largeErrorTimeout),
-              slew(slew) {}
+              slew(slew),
+              minOutput(minOutput) {}
 
         float kP;
         float kI;
@@ -57,6 +60,7 @@ class ControllerSettings {
         float largeError;
         float largeErrorTimeout;
         float slew;
+        float minOutput;
 };
 
 class Drivetrain {
@@ -65,7 +69,8 @@ class Drivetrain {
          * @param trackWidth distance between the left and right wheels, in inches
          * @param wheelDiameter see lemlib::Wheel, in inches
          * @param rpm wheel rpm. 120 for direct drive, 240 for a 2:1 speed-up, etc.
-         * @param horizontalDrift 2 for traction wheels, 8 for all omnis is a good start
+         * @param horizontalDrift grip in turns: 2 for all omni wheels, 8 or more with traction wheels.
+         *                        Higher lets moveToPose drive faster through curves
          */
         Drivetrain(vex::motor_group* leftMotors, vex::motor_group* rightMotors, float trackWidth, float wheelDiameter,
                    float rpm, float horizontalDrift);
@@ -134,6 +139,9 @@ extern ExpoDriveCurve defaultDriveCurve;
 /**
  * Spin a motor group with a LemLib style power.
  *
+ * IQ smart motors can only be commanded by velocity: the SDK has a voltage call, but the motors ignore it
+ * (tested, the robot does not move), so unlike LemLib on V5 the power here is a target speed.
+ *
  * @param power -127 to 127, mapped to -100% to 100% velocity. 0 stops the motors with their brake mode
  */
 void moveMotors(vex::motor_group* motors, float power);
@@ -172,6 +180,9 @@ class Chassis {
         void setAngularSettings(ControllerSettings settings);
         ControllerSettings getLateralSettings() const;
         ControllerSettings getAngularSettings() const;
+        /** change the drivetrain's horizontal drift, which limits how fast moveToPose takes curves */
+        void setHorizontalDrift(float horizontalDrift);
+        float getHorizontalDrift() const;
         void turnToPoint(float x, float y, int timeout, TurnToPointParams params = {}, bool async = true);
         void turnToHeading(float theta, int timeout, TurnToHeadingParams params = {}, bool async = true);
         void swingToHeading(float theta, DriveSide lockedSide, int timeout, SwingToHeadingParams params = {},

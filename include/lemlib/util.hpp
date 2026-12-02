@@ -32,6 +32,12 @@ template <typename T> constexpr T sgn(T value) { return value < 0 ? -1 : 1; }
 
 template <typename T> constexpr T clamp(T value, T lo, T hi) { return value < lo ? lo : (value > hi ? hi : value); }
 
+/**
+ * Raise an output that is too small to move the robot up to `minOutput`, keeping its sign.
+ * Outputs of 0, and outputs while the error is within `deadband`, are left alone so the robot can settle
+ */
+float applyMinOutput(float output, float error, float minOutput, float deadband);
+
 /** Exponential moving average */
 float ema(float current, float previous, float smooth);
 

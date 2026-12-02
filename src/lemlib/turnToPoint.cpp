@@ -86,6 +86,8 @@ void lemlib::Chassis::turnToPoint(float x, float y, int timeout, TurnToPointPara
         if (fabsf(deltaTheta) > 20) motorPower = slew(motorPower, prevMotorPower, angularSettings.slew);
         if (motorPower < 0 && motorPower > -params.minSpeed) motorPower = -params.minSpeed;
         else if (motorPower > 0 && motorPower < params.minSpeed) motorPower = params.minSpeed;
+        // overcome friction
+        motorPower = applyMinOutput(motorPower, deltaTheta, angularSettings.minOutput, angularSettings.smallError);
         prevMotorPower = motorPower;
 
         // move the drivetrain

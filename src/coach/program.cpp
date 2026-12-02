@@ -11,6 +11,8 @@ void loadGains() {
     config.load("gains.txt");
     chassis.setLateralSettings(config.getController("lateral", lateralController));
     chassis.setAngularSettings(config.getController("angular", angularController));
+    lemlib::setHeadingInterpolation(config.get("heading_interpolation", 1) != 0);
+    chassis.setHorizontalDrift(config.get("horizontal_drift", driveBase.horizontalDrift));
 }
 
 // run the programming skills routine when the check button is pressed
