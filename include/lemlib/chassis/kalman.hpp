@@ -66,6 +66,15 @@ struct KalmanSettings {
  */
 void setDistanceSensors(DistanceSensor* left, DistanceSensor* right, Field field, KalmanSettings settings = {});
 
+/**
+ * Turn the distance sensor corrections on or off. They are on by default once setDistanceSensors() is called.
+ * While off, the pose is pure odometry. Can be called at any time, e.g. to ignore the sensors for one motion
+ */
+void setKalmanEnabled(bool enable);
+
+/** @return true if distance sensors are set up and their corrections are on */
+bool isKalmanEnabled();
+
 /** @return how unsure the filter is of the robot's x and y, as standard deviations in inches */
 Pose getPoseUncertainty();
 

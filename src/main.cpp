@@ -80,6 +80,7 @@ void autonomous() {
 
 int main() {
     chassis.setDistanceSensors(&leftWallSensor, &rightWallSensor, field);
+    chassis.setKalmanEnabled(true); // set to false to drive on odometry alone
     chassis.calibrate(); // calibrates the inertial sensor, keep the robot still
 
     // run the autonomous routine when the brain's check button is pressed

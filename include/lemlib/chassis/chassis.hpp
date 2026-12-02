@@ -154,6 +154,9 @@ class Chassis {
          * See lemlib/chassis/kalman.hpp
          */
         void setDistanceSensors(DistanceSensor* left, DistanceSensor* right, Field field, KalmanSettings settings = {});
+        /** turn the distance sensor (Kalman filter) corrections on or off. On by default */
+        void setKalmanEnabled(bool enable);
+        bool isKalmanEnabled();
         void setPose(float x, float y, float theta, bool radians = false);
         void setPose(Pose pose, bool radians = false);
         Pose getPose(bool radians = false, bool standardPos = false);

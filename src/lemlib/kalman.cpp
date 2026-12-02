@@ -13,7 +13,8 @@ namespace {
 lemlib::DistanceSensor* sensors[2] = {nullptr, nullptr};
 lemlib::Field field(0, 0, 0, 0);
 lemlib::KalmanSettings settings;
-bool enabled = false;
+bool configured = false; // sensors and field have been set
+bool enabled = true; // corrections are switched on
 float varX = 1;
 float varY = 1;
 int ticks = 0;
@@ -42,14 +43,18 @@ float lemlib::DistanceSensor::getDistance() {
 
 void lemlib::setDistanceSensors(DistanceSensor* left, DistanceSensor* right, Field newField,
                                 KalmanSettings newSettings) {
-    enabled = false;
+    configured = false;
     sensors[0] = left;
     sensors[1] = right;
     field = newField;
     settings = newSettings;
     kalman::reset();
-    enabled = true;
+    configured = true;
 }
+
+void lemlib::setKalmanEnabled(bool enable) { enabled = enable; }
+
+bool lemlib::isKalmanEnabled() { return configured && enabled; }
 
 lemlib::Pose lemlib::getPoseUncertainty() { return Pose(sqrtf(varX), sqrtf(varY)); }
 
@@ -108,8 +113,10 @@ bool lemlib::kalman::correct(Pose& pose, const Measurement& m) {
 }
 
 void lemlib::kalman::step(Pose& pose, float distance, float degrees) {
-    if (!enabled) return;
+    if (!configured) return;
+    // keep tracking the uncertainty while disabled, so the sensors are trusted correctly once re-enabled
     predict(distance, degrees);
+    if (!enabled) return;
     if (++ticks < CORRECT_INTERVAL) return;
     ticks = 0;
     for (DistanceSensor* sensor : sensors) {

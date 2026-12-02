@@ -87,6 +87,10 @@ void lemlib::Chassis::setDistanceSensors(DistanceSensor* left, DistanceSensor* r
     lemlib::setDistanceSensors(left, right, field, settings);
 }
 
+void lemlib::Chassis::setKalmanEnabled(bool enable) { lemlib::setKalmanEnabled(enable); }
+
+bool lemlib::Chassis::isKalmanEnabled() { return lemlib::isKalmanEnabled(); }
+
 void lemlib::Chassis::setPose(float x, float y, float theta, bool radians) {
     lemlib::setPose(lemlib::Pose(x, y, theta), radians);
 }
