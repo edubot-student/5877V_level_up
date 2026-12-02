@@ -1,0 +1,33 @@
+# LemLib tuning file. Copy to the SD card as gains.txt
+# Any line that is left out keeps the value built into the program.
+
+# ---- lateral (driving) controller ----
+lateral_kP = 10
+lateral_kI = 0
+lateral_kD = 3
+lateral_windup = 3          # integral only builds within this many inches. 0 = off
+lateral_small_error = 1     # inches
+lateral_small_timeout = 100 # ms
+lateral_large_error = 3     # inches
+lateral_large_timeout = 500 # ms
+lateral_slew = 20           # max change in power every 10 ms. 0 = off
+
+# ---- angular (turning) controller ----
+angular_kP = 2
+angular_kI = 0
+angular_kD = 10
+angular_windup = 3          # degrees
+angular_small_error = 1     # degrees
+angular_small_timeout = 100 # ms
+angular_large_error = 3     # degrees
+angular_large_timeout = 500 # ms
+angular_slew = 0
+
+# ---- tuning routines ----
+turn_angle = 90       # degrees turned by the TURN test
+drive_distance = 24   # inches driven by the DRIVE test
+pose_x = 12           # target of the POSE test, relative to where the robot starts
+pose_y = 24
+pose_heading = 90
+max_speed = 127       # 0 - 127
+timeout = 4000        # ms

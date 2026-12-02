@@ -9,6 +9,7 @@
 #include "lemlib/driveCurve.hpp"
 #include "lemlib/timer.hpp"
 #include "lemlib/path.hpp"
+#include "lemlib/config.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "lemlib/chassis/odom.hpp"
 #include "lemlib/chassis/kalman.hpp"

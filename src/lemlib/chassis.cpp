@@ -161,6 +161,24 @@ void lemlib::Chassis::resetLocalPosition() {
     lemlib::setPose(lemlib::Pose(0, 0, theta), false);
 }
 
+void lemlib::Chassis::setLateralSettings(ControllerSettings settings) {
+    lateralSettings = settings;
+    lateralPID.setGains(settings.kP, settings.kI, settings.kD, settings.windupRange);
+    lateralLargeExit.set(settings.largeError, settings.largeErrorTimeout);
+    lateralSmallExit.set(settings.smallError, settings.smallErrorTimeout);
+}
+
+void lemlib::Chassis::setAngularSettings(ControllerSettings settings) {
+    angularSettings = settings;
+    angularPID.setGains(settings.kP, settings.kI, settings.kD, settings.windupRange);
+    angularLargeExit.set(settings.largeError, settings.largeErrorTimeout);
+    angularSmallExit.set(settings.smallError, settings.smallErrorTimeout);
+}
+
+lemlib::ControllerSettings lemlib::Chassis::getLateralSettings() const { return lateralSettings; }
+
+lemlib::ControllerSettings lemlib::Chassis::getAngularSettings() const { return angularSettings; }
+
 void lemlib::Chassis::setBrakeMode(vex::brakeType mode) {
     this->brakeMode = mode;
     drivetrain.leftMotors->setStopping(mode);

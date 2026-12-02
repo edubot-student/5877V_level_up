@@ -3,13 +3,63 @@
 /*    Module:       main.cpp                                                  */
 /*    Author:       seanp15                                                   */
 /*    Created:      11/30/2026, 7:21:59 PM                                    */
-/*    Description:  IQ2 project - LemLib for VEX IQ example                   */
+/*    Description:  Everything a team edits for its robot is in this file:    */
+/*                    1. MODE            what the program does                */
+/*                    2. AUTONOMOUS      the programming skills routine       */
+/*                    3. DRIVER CONTROL  how the controller drives the robot  */
+/*                    4. ROBOT SETUP     ports, sizes and default gains       */
+/*                  The rest of the program is in src/coach and src/lemlib    */
+/*                  and does not need to be changed.                          */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-#include "vex.h"
-#include "lemlib/api.hpp"
+#include "coach/coach.h"
 
 using namespace vex;
+
+// ============================================================================
+// 1. MODE
+// ============================================================================
+
+// true:  run the gain tuning tests (brain up / down picks a test, check runs it)
+// false: run autonomous() below when the brain's check button is pressed
+const bool TUNING_MODE = true;
+
+// true: correct the robot's position with the two distance sensors (not used while tuning)
+const bool USE_DISTANCE_SENSORS = true;
+
+// ============================================================================
+// 2. AUTONOMOUS - the programming skills routine
+// ============================================================================
+// Positions are in inches, headings in degrees (0 is straight ahead at the start, clockwise is positive)
+// and timeouts in milliseconds.
+
+void autonomous() {
+    chassis.setPose(0, 0, 0); // starting position, in field coordinates
+    chassis.moveToPoint(0, 24, 4000); // drive 24 inches forward
+    chassis.turnToHeading(90, 2000);
+
+    // motion settings are passed with a params struct
+    lemlib::MoveToPointParams slow;
+    slow.maxSpeed = 60;
+    chassis.moveToPoint(12, 24, 4000, slow);
+    chassis.waitUntilDone();
+}
+
+// ============================================================================
+// 3. DRIVER CONTROL
+// ============================================================================
+// Runs 50 times a second whenever the robot is not running a routine.
+
+void driverControl() {
+    // arcade drive: left stick drives, right stick turns
+    int throttle = Controller.AxisA.position() * 127 / 100;
+    int turn = Controller.AxisC.position() * 127 / 100;
+    chassis.arcade(throttle, turn);
+}
+
+// ============================================================================
+// 4. ROBOT SETUP - change these to match the robot
+// ============================================================================
 
 vex::brain Brain;
 vex::controller Controller;
@@ -31,7 +81,7 @@ lemlib::Drivetrain driveBase(&leftMotors, &rightMotors,
 // no tracking wheels: odometry uses the drive motors and the brain's inertial sensor
 lemlib::OdomSensors sensors(nullptr, nullptr, nullptr, nullptr, &BrainInertial);
 
-// lateral PID controller - tune these for the robot
+// lateral PID controller. These are the defaults: gains.txt on the SD card overrides them
 lemlib::ControllerSettings lateralController(10, // kP
                                              0, // kI
                                              3, // kD
@@ -42,7 +92,7 @@ lemlib::ControllerSettings lateralController(10, // kP
                                              500, // large error range timeout, in milliseconds
                                              20); // maximum acceleration (slew)
 
-// angular PID controller - tune these for the robot
+// angular PID controller. These are the defaults: gains.txt on the SD card overrides them
 lemlib::ControllerSettings angularController(2, // kP
                                              0, // kI
                                              10, // kD
@@ -65,41 +115,3 @@ lemlib::DistanceSensor rightWallSensor(&rightDistance, 4, 0, 90); // 4" right of
 lemlib::Field field(-36, 36, -48, 48);
 
 lemlib::Chassis chassis(driveBase, lateralController, angularController, sensors);
-
-void autonomous() {
-    chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, 24, 4000); // drive 24 inches forward
-    chassis.turnToHeading(90, 2000);
-
-    // motion settings are passed with a params struct
-    lemlib::MoveToPointParams slow;
-    slow.maxSpeed = 60;
-    chassis.moveToPoint(12, 24, 4000, slow);
-    chassis.waitUntilDone();
-}
-
-int main() {
-    chassis.setDistanceSensors(&leftWallSensor, &rightWallSensor, field);
-    chassis.setKalmanEnabled(true); // set to false to drive on odometry alone
-    chassis.calibrate(); // calibrates the inertial sensor, keep the robot still
-
-    // run the autonomous routine when the brain's check button is pressed
-    Brain.buttonCheck.pressed(autonomous);
-
-    while (true) {
-        // show the robot's position
-        lemlib::Pose pose = chassis.getPose();
-        Brain.Screen.printAt(2, 20, "X: %d   ", (int)pose.x);
-        Brain.Screen.printAt(2, 40, "Y: %d   ", (int)pose.y);
-        Brain.Screen.printAt(2, 60, "H: %d   ", (int)pose.theta);
-
-        // arcade drive: left stick drives, right stick turns
-        if (!chassis.isInMotion()) {
-            int throttle = Controller.AxisA.position() * 127 / 100;
-            int turn = Controller.AxisC.position() * 127 / 100;
-            chassis.arcade(throttle, turn);
-        }
-
-        this_thread::sleep_for(20);
-    }
-}

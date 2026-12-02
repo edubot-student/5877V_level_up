@@ -164,6 +164,14 @@ class Chassis {
         void waitUntil(float dist);
         void waitUntilDone();
         void setBrakeMode(vex::brakeType mode);
+        /**
+         * Change the gains, exit conditions and slew of a controller, e.g. after loading them from the SD card.
+         * Don't call while a motion is running
+         */
+        void setLateralSettings(ControllerSettings settings);
+        void setAngularSettings(ControllerSettings settings);
+        ControllerSettings getLateralSettings() const;
+        ControllerSettings getAngularSettings() const;
         void turnToPoint(float x, float y, int timeout, TurnToPointParams params = {}, bool async = true);
         void turnToHeading(float theta, int timeout, TurnToHeadingParams params = {}, bool async = true);
         void swingToHeading(float theta, DriveSide lockedSide, int timeout, SwingToHeadingParams params = {},

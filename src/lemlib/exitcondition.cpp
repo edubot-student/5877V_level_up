@@ -17,6 +17,12 @@ bool ExitCondition::update(const float input) {
     return done;
 }
 
+void ExitCondition::set(const float range, const int time) {
+    this->range = range;
+    this->time = time;
+    reset();
+}
+
 void ExitCondition::reset() {
     startTime = -1;
     done = false;

@@ -8,9 +8,11 @@ class ExitCondition {
         bool getExit();
         bool update(const float input);
         void reset();
+        /** change the range and time. Also resets the exit condition */
+        void set(const float range, const int time);
     protected:
-        const float range;
-        const int time;
+        float range;
+        int time;
         int startTime = -1;
         bool done = false;
 };

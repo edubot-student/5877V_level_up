@@ -23,6 +23,14 @@ float PID::update(const float error) {
     return error * kP + integral * kI + derivative * kD;
 }
 
+void PID::setGains(float kP, float kI, float kD, float windupRange) {
+    this->kP = kP;
+    this->kI = kI;
+    this->kD = kD;
+    this->windupRange = windupRange;
+    reset();
+}
+
 void PID::reset() {
     integral = 0;
     prevError = 0;
