@@ -33,7 +33,10 @@ static void skillsLoop() {
         Brain.Screen.printAt(2, 80, config.isLoaded() ? "SD gains" : "default gains");
         Brain.Screen.printAt(2, 100, "base v" BASE_VERSION);
 
-        driverControl();
+        // Only drive from the controller while no autonomous motion is running. Motions carry on in the
+        // background after autonomous() returns, and driving at the same time makes the two fight over
+        // the motors, which shows up as the robot lurching
+        if (!chassis.isInMotion()) driverControl();
         this_thread::sleep_for(20);
     }
 }

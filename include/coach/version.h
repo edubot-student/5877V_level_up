@@ -2,4 +2,4 @@
 // Teams do not change this: it tells a coach which version of the base a robot is running.
 #pragma once
 
-#define BASE_VERSION "1.0.0"
+#define BASE_VERSION "1.0.1"

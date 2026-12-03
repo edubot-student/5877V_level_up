@@ -118,7 +118,7 @@ git pull upstream main
 ```
 
 If Git reports a conflict in `src/main.cpp`, keep your own version of that file. The base version a robot
-is running is shown on the brain screen as `base v1.0.0`.
+is running is shown on the brain screen as `base v1.0.1`.
 
 ## Credits
 

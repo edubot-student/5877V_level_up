@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IQ_auton_code Student Guide</title>
+<style>
+  @page { size: letter; margin: 0.7in 0.75in 0.8in; @bottom-center { content: "IQ_auton_code Student Guide  ·  base v1.0.1  ·  page " counter(page); font: 8.5pt "Liberation Sans", Arial, sans-serif; color: #555; } }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.42 "Liberation Sans", Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 25pt; margin: 0 0 2pt; letter-spacing: -0.3pt; }
+  .sub { font-size: 12pt; color: #444; margin: 0 0 8pt; }
+  h2 { font-size: 15pt; margin: 15pt 0 6pt; padding-bottom: 3pt; border-bottom: 2pt solid #111; break-after: avoid; }
+  h2 .n { display: inline-block; min-width: 20pt; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ol, ul { margin: 0 0 6pt; padding-left: 20pt; }
+  li { margin-bottom: 3.5pt; break-inside: avoid; }
+  ol.check { list-style: none; padding-left: 0; counter-reset: step; }
+  ol.check > li { counter-increment: step; position: relative; padding-left: 42pt; }
+  ol.check > li::before { content: ""; position: absolute; left: 0; top: 2pt; width: 9pt; height: 9pt; border: 1pt solid #111; }
+  ol.check > li::after { content: counter(step) "."; position: absolute; left: 17pt; top: 0; font-weight: bold; }
+  code, pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 9.3pt; }
+  code { background: #eee; padding: 0 2.5pt; border-radius: 2pt; white-space: nowrap; }
+  pre { background: #f1f1f1; border-left: 3pt solid #111; padding: 6pt 9pt; margin: 4pt 0 8pt; line-height: 1.35; break-inside: avoid; white-space: pre-wrap; }
+  pre code { background: none; padding: 0; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; break-inside: avoid; }
+  th, td { border: 0.75pt solid #888; padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #e4e4e4; font-size: 9.8pt; }
+  td { font-size: 9.8pt; }
+  .box { border: 1.2pt solid #111; padding: 7pt 10pt; margin: 8pt 0; break-inside: avoid; }
+  .box.warn { border-left-width: 6pt; }
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+  .box b.t { display: block; margin-bottom: 2pt; }
+  .two { display: flex; gap: 14pt; margin-bottom: 8pt; break-inside: avoid; }
+  .two > div { flex: 1; min-width: 0; }
+  .path.w :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+  .path.w pre code { overflow-wrap: anywhere; }
+  .path { border: 1.2pt solid #111; padding: 7pt 10pt; }
+  .stack > div { margin-bottom: 8pt; break-inside: avoid; }
+  .stack ol { margin-bottom: 4pt; }
+  .path b.t { display: block; font-size: 11pt; margin-bottom: 3pt; }
+  .pb { break-before: page; }
+  .small { font-size: 9.3pt; color: #333; }
+  .write { display: inline-block; border-bottom: 0.75pt solid #111; min-width: 90pt; height: 11pt; }
+</style>
+</head>
+<body>
+
+<h1>IQ_auton_code</h1>
+<p class="sub">Student guide: installing the code and working with it &nbsp;·&nbsp; VEX IQ (2nd generation), C++</p>
+
+<p>IQ_auton_code is base code that lets your robot keep track of where it is on the field and drive itself to
+places you choose. You write your own routine on top of it. This guide takes you from an empty computer to a
+robot running your own autonomous routine.</p>
+
+<div class="box">
+  <b class="t">The one rule</b>
+  <p>You only ever change <b>one file: <code>src/main.cpp</code></b>. Everything else is the base. If you leave
+  the base alone, you can get new versions of it later without losing your work.</p>
+</div>
+
+<table>
+  <tr><th style="width:22%">Team</th><td style="width:28%">&nbsp;</td><th style="width:22%">Brain slot</th><td>&nbsp;</td></tr>
+  <tr><th>Left motor port</th><td>&nbsp;</td><th>Right motor port</th><td>&nbsp;</td></tr>
+  <tr><th>Track width (in)</th><td>&nbsp;</td><th>Wheel / gearing</th><td>&nbsp;</td></tr>
+</table>
+
+<h2><span class="n">1</span> What you need</h2>
+<ul>
+  <li>A Windows, Mac or Linux computer (a Chromebook or tablet will not work for this).</li>
+  <li>A VEX IQ (2nd generation) robot with two drive motors, and its USB-C cable.</li>
+  <li>The code: either a GitHub account with access to the base, or a ZIP file from your coach.</li>
+  <li>For tuning: a microSD card and a way to plug it into the computer.</li>
+</ul>
+
+<h2><span class="n">2</span> Install the tools</h2>
+<ol class="check">
+  <li>Install <b>Visual Studio Code</b> from <code>code.visualstudio.com</code>.</li>
+  <li>Open VS Code. Click the <b>Extensions</b> icon in the left bar (four squares), search for
+      <b>VEX Robotics</b> and press <b>Install</b>.</li>
+  <li>If VS Code asks to install the <b>C/C++</b> extension as well, say yes.</li>
+  <li>The first time you open a VEX project, the extension downloads its build tools. Wait for it to finish.
+      You need an internet connection for this step only.</li>
+</ol>
+
+<h2 class="pb"><span class="n">3</span> Get the code</h2>
+<p>Pick <b>one</b> of the two paths. Path B needs no account.</p>
+
+<div class="two">
+  <div class="path">
+    <b class="t">Path A: with a GitHub account</b>
+    <ol class="check">
+      <li>Open the base repository on GitHub and press <b>Use this template</b>, then
+          <b>Create a new repository</b>. Give it your team's name.</li>
+      <li>In VS Code choose <b>Clone Git Repository</b>, paste your new repository's address and pick a
+          place to save it.</li>
+      <li>Do section 8, "Link to the base", <b>now</b>, before you change anything.</li>
+    </ol>
+  </div>
+  <div class="path">
+    <b class="t">Path B: from a ZIP file (no account)</b>
+    <ol class="check">
+      <li>Get <code>IQ_auton_code.zip</code> from your coach and save it in <b>Documents</b>.</li>
+      <li><b>Extract</b> it: right-click the ZIP and choose <b>Extract All</b> (Windows) or double-click it
+          (Mac). Do not work inside the ZIP itself.</li>
+      <li>Rename the extracted folder to your team's name. Use letters, numbers and <code>_</code> only,
+          with no spaces.</li>
+    </ol>
+  </div>
+</div>
+
+<h3>Open the project (both paths)</h3>
+<ol class="check">
+  <li>In VS Code choose <b>File &gt; Open Folder</b> and pick your project folder.</li>
+  <li>Check you opened the right one: the list on the left must show <code>src</code>, <code>include</code>
+      and <code>makefile</code> at the top level. If you only see one folder with the same name inside,
+      open that inner folder instead. This is the most common mistake with ZIP files.</li>
+  <li>Open <code>.vscode/vex_project_settings.json</code>. Change <code>"name"</code> to your team's project
+      name (no spaces) and <code>"slot"</code> to the brain slot you want, 1 to 8.</li>
+</ol>
+
+<h2><span class="n">4</span> Set up your robot</h2>
+<p>Open <code>src/main.cpp</code> and scroll to section <b>4. ROBOT SETUP</b>. Every line marked
+<code>CHANGE</code> needs your robot's values.</p>
+<table>
+  <tr><th style="width:26%">Setting</th><th>What to put</th></tr>
+  <tr><td>Motor ports</td><td>The numbers printed beside the ports your left and right drive motors are plugged into, written as <code>PORT1</code> to <code>PORT12</code>.</td></tr>
+  <tr><td>Motor <code>true</code> / <code>false</code></td><td>Whether the motor is reversed. Fix this in step 4 below.</td></tr>
+  <tr><td>Track width</td><td>The distance between the left and right wheels, in inches. Measure from the middle of one tire to the middle of the other.</td></tr>
+  <tr><td>Wheel</td><td>How far the wheel rolls in one turn: <code>TRAVEL_100</code>, <code>TRAVEL_160</code>, <code>TRAVEL_200</code> or <code>TRAVEL_250</code> (millimetres).</td></tr>
+  <tr><td>Wheel rpm</td><td><b>120</b> if the motor turns the wheel directly. <b>240</b> if a big gear on the motor drives a gear half its size on the wheel. In general: 120 × motor gear teeth ÷ wheel gear teeth.</td></tr>
+</table>
+
+<h3>Download and check</h3>
+<ol class="check">
+  <li>Turn the brain on and plug it into the computer with the USB-C cable.</li>
+  <li>In the bar along the bottom of VS Code, press the <b>download</b> icon. The first build takes a little
+      while. Errors appear in the panel at the bottom.</li>
+  <li>On the brain, find your program in the slot you chose and run it. <b>Keep the robot still for the first
+      few seconds</b> while the sensor inside the brain calibrates.</li>
+  <li>Push the controller's left stick forward. Both sides must drive forward. If one side spins backward,
+      swap that motor's <code>true</code> / <code>false</code>, then download again.</li>
+</ol>
+<div class="box warn">
+  <b class="t">Measure before you tune</b>
+  <p>If the track width, wheel or rpm is wrong, every distance and turn will be wrong, and no amount of tuning
+  will fix it.</p>
+</div>
+
+<h2><span class="n">5</span> How <code>main.cpp</code> is laid out</h2>
+<table>
+  <tr><th style="width:26%">Section</th><th>What it is for</th></tr>
+  <tr><td><b>1. MODE</b></td><td><code>TUNING_MODE</code>: <code>true</code> runs the tuning tests, <code>false</code> runs your routine.<br><code>USE_DISTANCE_SENSORS</code>: leave <code>false</code> unless your robot has the two side distance sensors.</td></tr>
+  <tr><td><b>2. AUTONOMOUS</b></td><td>Your programming skills routine, inside <code>autonomous()</code>. It runs when you press the brain's check button.</td></tr>
+  <tr><td><b>3. DRIVER CONTROL</b></td><td>How the controller drives the robot. Add your arm, claw or intake buttons here.</td></tr>
+  <tr><td><b>4. ROBOT SETUP</b></td><td>Ports, sizes, sensors and starting gains.</td></tr>
+</table>
+<div class="box">
+  <b class="t">Do not rename the setup objects</b>
+  <p>The base looks for these names: <code>Brain</code>, <code>Controller</code>, <code>chassis</code>,
+  <code>driveBase</code>, <code>lateralController</code>, <code>angularController</code>,
+  <code>leftWallSensor</code>, <code>rightWallSensor</code>, <code>field</code>. Change their values, not their
+  names. You can add your own motors and sensors freely.</p>
+</div>
+
+<h2><span class="n">6</span> Tune the robot</h2>
+<p>Tuning teaches the robot how hard to push so it stops where you ask. The numbers it uses are called
+<b>gains</b>. They live in a file on a microSD card, so you can change them without downloading again.</p>
+<ol class="check">
+  <li>Format a microSD card as <b>FAT32</b> and copy <code>sd/gains.txt</code> from the project onto it.</li>
+  <li>In <code>main.cpp</code> set <code>TUNING_MODE = true</code> and download.</li>
+  <li>Put the card in the brain and run the program. Give the robot about 3 feet of clear floor on every
+      side. The bottom of the screen should say <b>SD: gains.txt</b>.</li>
+  <li>The screen shows <b>ALL ready</b>. Press the brain's <b>check</b> button. The robot does a turn, a
+      drive and a curved move, each one out and back. <b>Press any brain button to stop it.</b></li>
+  <li>Read the results on the screen, or move the card to the computer and open <code>tunelog.csv</code>.</li>
+  <li>Edit <code>gains.txt</code> on the card, put it back in the brain and run again. No download needed.</li>
+</ol>
+
+<table>
+  <tr><th style="width:26%">Column in <code>tunelog.csv</code></th><th>What it tells you</th></tr>
+  <tr><td><code>time_ms</code></td><td>How long the move took. Shorter is better, once it is accurate.</td></tr>
+  <tr><td><code>overshoot</code></td><td>How far it went past the target (degrees for TURN, inches for DRIVE). Aim for close to 0.</td></tr>
+  <tr><td><code>error</code></td><td>How far from the target it stopped.</td></tr>
+  <tr><td><code>result</code></td><td><code>ok</code>, or <code>timeout</code> if it ran out of time before settling.</td></tr>
+</table>
+<p class="small"><code>trace.csv</code> holds the robot's position every 20 ms of every run. Open it in a spreadsheet and chart
+the <code>remaining</code> column to see the shape of a move.</p>
+
+<h3>What to change</h3>
+<p>Tune turning first (the <code>angular_</code> lines), then driving (the <code>lateral_</code> lines). Change one number
+at a time.</p>
+<table>
+  <tr><th style="width:42%">What you see</th><th>What to try</th></tr>
+  <tr><td>Swings back and forth past the target</td><td>Lower <code>kP</code>.</td></tr>
+  <tr><td>Gets there slowly, no overshoot</td><td>Raise <code>kP</code>.</td></tr>
+  <tr><td>A little overshoot</td><td>Raise <code>kD</code>.</td></tr>
+  <tr><td>Stops well short, sits, then creeps or lunges</td><td>Lower <code>kD</code>.</td></tr>
+  <tr><td>Stops just outside the target and waits</td><td>Make <code>small_error</code> a little bigger, so it is allowed to finish there.</td></tr>
+  <tr><td>The curved move (POSE) is very slow</td><td>Raise <code>horizontal_drift</code>.</td></tr>
+</table>
+<p>When you are happy, copy the numbers from <code>gains.txt</code> into section 4 of <code>main.cpp</code> so the
+robot works without the card, then set <code>TUNING_MODE = false</code> and download.</p>
+
+<div class="box">
+  <b class="t">What a VEX IQ robot can and cannot do</b>
+  <ul>
+    <li>Turns are repeatable to about <b>2 degrees</b>, and drives to about <b>half an inch</b>. That is the
+        hardware, not your tuning. Do not chase better numbers.</li>
+    <li>A 2 degree error puts the robot almost 1 inch off after driving 24 inches. In a long routine, push
+        against a wall now and then to line the robot up again.</li>
+  </ul>
+</div>
+
+<h2><span class="n">7</span> Write your routine</h2>
+<p>Your routine goes in <code>autonomous()</code> in section 2. With <code>TUNING_MODE = false</code>, it runs when you
+press the brain's check button. The screen shows where the robot thinks it is.</p>
+
+<h3>How positions work</h3>
+<ul>
+  <li>Positions are <code>x, y</code> in <b>inches</b>. <code>y</code> is forward from where the robot starts and
+      <code>x</code> is to its right.</li>
+  <li>Headings are in <b>degrees</b>. 0 is the way the robot faces at the start, 90 is to its right.</li>
+  <li>The last number in most commands is a <b>timeout</b> in milliseconds: the robot gives up after that
+      long, so one bad move cannot freeze the whole routine. 1000 ms is 1 second.</li>
+</ul>
+
+<table>
+  <tr><th style="width:47%">Command</th><th>What it does</th></tr>
+  <tr><td><code>chassis.setPose(0, 0, 0);</code></td><td>Tells the robot where it is now: x, y, heading. Start every routine with this.</td></tr>
+  <tr><td><code>chassis.moveToPoint(0, 24, 4000);</code></td><td>Drive to x = 0, y = 24.</td></tr>
+  <tr><td><code>chassis.turnToHeading(90, 2000);</code></td><td>Turn on the spot to face 90 degrees.</td></tr>
+  <tr><td><code>chassis.turnToPoint(12, 24, 2000);</code></td><td>Turn on the spot to face the point x = 12, y = 24.</td></tr>
+  <tr><td><code>chassis.moveToPose(12, 36, 0, 4000);</code></td><td>Drive in a curve to x = 12, y = 36 and arrive facing 0 degrees.</td></tr>
+  <tr><td><code>chassis.swingToHeading(90,<br>&nbsp;&nbsp;lemlib::DriveSide::LEFT, 2000);</code></td><td>Turn to 90 degrees with the left wheels held still.</td></tr>
+  <tr><td><code>chassis.waitUntilDone();</code></td><td>Wait here until the robot finishes moving.</td></tr>
+  <tr><td><code>chassis.waitUntil(10);</code></td><td>Wait here until the robot has gone 10 inches into the current move.</td></tr>
+</table>
+
+<h3>Moves do not wait for each other</h3>
+<p>A move command starts the move and your code carries straight on. Two moves in a row are fine: the second
+waits its turn. But anything else, such as an arm motor, will run <b>while the robot is still driving</b>
+unless you put <code>chassis.waitUntilDone();</code> first.</p>
+
+<pre><code>void autonomous() {
+    chassis.setPose(0, 0, 0);
+
+    chassis.moveToPoint(0, 24, 4000);     // drive forward 24 inches
+    chassis.waitUntilDone();              // wait until the robot gets there...
+    armMotor.spinFor(forward, 90, degrees);   // ...then lift the arm
+
+    chassis.turnToHeading(90, 2000);
+
+    // go slower, or backwards, with a settings object
+    lemlib::MoveToPointParams slow;
+    slow.maxSpeed = 60;                   // top speed, 0 to 127
+    slow.forwards = false;                // drive there in reverse
+    chassis.moveToPoint(-12, 24, 4000, slow);
+    chassis.waitUntilDone();
+}</code></pre>
+<p class="small"><code>armMotor</code> is an example. Add your own motors in section 4, for instance
+<code>vex::motor armMotor(PORT3);</code></p>
+
+<h2><span class="n">8</span> Save your work and get updates</h2>
+<div class="stack">
+  <div class="path w">
+    <b class="t">Path A: GitHub</b>
+    <p><b>Link to the base.</b> Do this once, right after creating your repository. In VS Code open
+    <b>Terminal &gt; New Terminal</b> and run these two lines:</p>
+    <pre><code>git remote add upstream https://github.com/TheDigimeister/IQ_auton_code.git
+git pull upstream main --allow-unrelated-histories</code></pre>
+    <p><b>Save your work.</b> In the <b>Source Control</b> view, type a short message, press <b>Commit</b>,
+    then <b>Sync</b>. Do it every time something works.</p>
+    <p><b>Get a new base version.</b></p>
+    <pre><code>git pull upstream main</code></pre>
+    <p>If Git reports a conflict in <code>src/main.cpp</code>, keep your own version.</p>
+  </div>
+  <div class="path w">
+    <b class="t">Path B: ZIP</b>
+    <p><b>Save your work.</b> There is no history to go back to, so make your own. Every time something works:</p>
+    <ol>
+      <li>Close VS Code.</li>
+      <li>Right-click your project folder and compress it to a ZIP.</li>
+      <li>Add the date to its name, such as <code>team_2026-12-05.zip</code>.</li>
+      <li>Copy it to a USB stick or cloud drive.</li>
+    </ol>
+    <p><b>Get a new base version.</b></p>
+    <ol>
+      <li>Make a backup ZIP as above.</li>
+      <li>Extract the new base ZIP into a <b>new</b> folder.</li>
+      <li>Copy <b>your</b> <code>src/main.cpp</code> into the new folder, replacing the one there.</li>
+      <li>Set <code>"name"</code> and <code>"slot"</code> again in <code>.vscode/vex_project_settings.json</code>.</li>
+      <li>Open the new folder in VS Code and download.</li>
+    </ol>
+  </div>
+</div>
+<p>Either way, the brain screen shows which base you are running, as <code>base v1.0.1</code>. Tell your coach this
+number when you ask for help. Your tuned gains are safe if you copied them into <code>main.cpp</code>; the
+<code>gains.txt</code> on your SD card is not touched by an update.</p>
+
+<h2><span class="n">9</span> When something goes wrong</h2>
+<table>
+  <tr><th style="width:38%">Problem</th><th>What to check</th></tr>
+  <tr><td>No download icon in VS Code</td><td>You opened the wrong folder (see section 3), the VEX extension is not installed, or the brain is off or unplugged.</td></tr>
+  <tr><td>Build error: <code>undefined</code> or <code>undeclared</code></td><td>A setup object was renamed or deleted (section 5), or there is a typing mistake. Read the first error, not the last.</td></tr>
+  <tr><td>Robot spins when it should go straight</td><td>One motor's <code>true</code> / <code>false</code> is wrong (section 4).</td></tr>
+  <tr><td>Drives too far or not far enough</td><td>Wheel size or wheel rpm is wrong.</td></tr>
+  <tr><td>Turns too far or not far enough</td><td>The robot was moved while calibrating. Restart the program and keep it still.</td></tr>
+  <tr><td>Screen says <b>SD: none, defaults</b></td><td>The card is not pushed in, is not FAT32, or the file is not named exactly <code>gains.txt</code>.</td></tr>
+  <tr><td>Changing <code>gains.txt</code> does nothing</td><td>You edited the copy in the project folder, not the one on the card.</td></tr>
+  <tr><td>Check button runs tests, not my routine</td><td><code>TUNING_MODE</code> is still <code>true</code>.</td></tr>
+  <tr><td>Arm moves while the robot is driving</td><td>Add <code>chassis.waitUntilDone();</code> before the arm command (section 7).</td></tr>
+  <tr><td>Robot stops partway through a move</td><td>The timeout is too short for that move. Make the last number bigger.</td></tr>
+</table>
+
+<div class="box">
+  <b class="t">For coaches: making the ZIP</b>
+  <p>On the base repository's GitHub page choose <b>Code &gt; Download ZIP</b>, rename the file to
+  <code>IQ_auton_code.zip</code> and hand it out. GitHub puts everything inside one folder named after the
+  repository and branch, which is why section 3 tells students to check which folder they opened.</p>
+</div>
+
+</body>
+</html>
