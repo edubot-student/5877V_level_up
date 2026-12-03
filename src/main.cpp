@@ -68,17 +68,17 @@ vex::inertial BrainInertial; // the inertial sensor built into the IQ brain
 // drivetrain motors
 // CHANGE: the ports your drive motors are plugged into, and true / false for whether each is reversed.
 // Pushing the left stick forward should drive the robot forward: if a side spins backward, flip its true / false
-vex::motor leftMotor(PORT1, false);
-vex::motor rightMotor(PORT6, true);
+vex::motor leftMotor(PORT10, true);
+vex::motor rightMotor(PORT12, false);
 vex::motor_group leftMotors(leftMotor);
 vex::motor_group rightMotors(rightMotor);
 
 // drivetrain settings (inches)
 // CHANGE: measure your robot. Wrong sizes make every distance and turn wrong, and no tuning fixes that
 lemlib::Drivetrain driveBase(&leftMotors, &rightMotors,
-                              7.5, // track width: distance between the left and right wheels
+                              8.5, // track width: distance between the left and right wheels
                               lemlib::Wheel::TRAVEL_200, // wheel: TRAVEL_100, _160, _200 or _250 (mm per turn)
-                              120, // wheel rpm: 120 if the motor drives the wheel directly, 240 if geared 1:2 for speed
+                              240, // wheel rpm: 120 if the motor drives the wheel directly, 240 if geared 1:2 for speed
                               8); // horizontal drift (grip in curves, higher is faster)
 
 // no tracking wheels: odometry uses the drive motors and the brain's inertial sensor
