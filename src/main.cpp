@@ -1,7 +1,7 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
-/*    Author:       5877W                                                     */
+/*    Author:       5877V                                                     */
 /*    Description:  Everything a team edits for its robot is in this file:    */
 /*                    1. MODE            what the program does                */
 /*                    2. AUTONOMOUS      the programming skills routine       */
