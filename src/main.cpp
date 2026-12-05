@@ -1,7 +1,7 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
-/*    Author:       (your team)                                               */
+/*    Author:       5877W                                                     */
 /*    Description:  Everything a team edits for its robot is in this file:    */
 /*                    1. MODE            what the program does                */
 /*                    2. AUTONOMOUS      the programming skills routine       */
@@ -22,7 +22,7 @@ using namespace vex;
 // true:  run the gain tuning tests (brain up / down picks a test, check runs it)
 // false: run autonomous() below when the brain's check button is pressed
 // A new robot starts in tuning mode: tune it first (see README.md), then set this to false
-const bool TUNING_MODE = true;
+const bool TUNING_MODE = false;
 
 // true: correct the robot's position with the two distance sensors (not used while tuning)
 const bool USE_DISTANCE_SENSORS = false;
@@ -34,15 +34,16 @@ const bool USE_DISTANCE_SENSORS = false;
 // and timeouts in milliseconds.
 
 void autonomous() {
-    chassis.setPose(0, 0, 0); // starting position, in field coordinates
-    chassis.moveToPoint(0, 24, 4000); // drive 24 inches forward
-    chassis.turnToHeading(90, 2000);
-
-    // motion settings are passed with a params struct
-    lemlib::MoveToPointParams slow;
-    slow.maxSpeed = 60;
-    chassis.moveToPoint(12, 24, 4000, slow);
-    chassis.waitUntilDone();
+    chassis.setPose(0, -29, 0); // starting position, in field coordinates
+    chassis.moveToPoint(0, -12, 2500);
+    chassis.turnToPoint(-12, -6, 1500);
+    chassis.turnToPoint(6, -6, 1500);
+    chassis.turnToPoint(-12, -6, 1500);
+    chassis.moveToPoint(0, 0, 2500);
+    chassis.turnToPoint(6, -6, 1500);
+    chassis.turnToPoint(8, 4, 1500);
+    chassis.turnToPoint(6, 6, 1500);
+    chassis.turnToPoint(8, 4, 1500);
 }
 
 // ============================================================================
